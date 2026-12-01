@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:allowBackup="true" android:icon="@mipmap/appicon"
+                 android:supportsRtl="true" android:label="Il2CppDumper"></application>
+    <!--
+      No READ_EXTERNAL_STORAGE / MANAGE_EXTERNAL_STORAGE here: the app picks
+      files via Android's Storage Access Framework (FilePicker.PickAsync) and
+      writes the dump into its own private app storage, so neither a runtime
+      permission prompt nor "All files access" is required. If you later want
+      to let the user save output to a public Downloads folder directly
+      (instead of sharing a zip via the share sheet, as this scaffold does),
+      use the Storage Access Framework's folder picker for that too rather
+      than broad storage permissions.
+    -->
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+</manifest>
