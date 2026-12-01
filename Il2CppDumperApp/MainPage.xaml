@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Il2CppDumperApp.MainPage"
+             Title="Il2CppDumper"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Il2CppDumper for Android"
+                   TextColor="{StaticResource TextPrimary}"
+                   FontSize="22" FontAttributes="Bold" />
+
+            <Label Text="Mode" TextColor="{StaticResource TextMuted}" FontSize="13" />
+            <Picker x:Name="ModePicker" TextColor="{StaticResource TextPrimary}"
+                    SelectedIndexChanged="OnModeChanged">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Auto: APK / XAPK / ZIP</x:String>
+                        <x:String>Manual: libil2cpp.so + global-metadata.dat</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <!-- Auto mode: single package file -->
+            <VerticalStackLayout x:Name="AutoModePanel" Spacing="8">
+                <Label Text="Pick an APK / XAPK / ZIP containing libil2cpp.so + global-metadata.dat"
+                       TextColor="{StaticResource TextMuted}"
+                       FontSize="13" />
+                <Button x:Name="PickFileButton"
+                        Text="Select APK"
+                        BackgroundColor="{StaticResource Accent}"
+                        TextColor="White"
+                        Clicked="OnPickFileClicked" />
+                <Label x:Name="SelectedFileLabel"
+                       Text="No file selected"
+                       TextColor="{StaticResource TextMuted}"
+                       FontSize="13" />
+            </VerticalStackLayout>
+
+            <!-- Manual mode: binary + metadata picked separately -->
+            <VerticalStackLayout x:Name="ManualModePanel" Spacing="8" IsVisible="False">
+                <Label Text="Pick the two files separately — useful when auto mode can't find them inside a package, or you already extracted them yourself."
+                       TextColor="{StaticResource TextMuted}"
+                       FontSize="13" />
+
+                <Button x:Name="PickBinaryButton"
+                        Text="Select libil2cpp.so"
+                        BackgroundColor="{StaticResource Accent}"
+                        TextColor="White"
+                        Clicked="OnPickBinaryClicked" />
+                <Label x:Name="SelectedBinaryLabel"
+                       Text="No binary selected"
+                       TextColor="{StaticResource TextMuted}"
+                       FontSize="13" />
+
+                <Button x:Name="PickMetadataButton"
+                        Text="Select global-metadata.dat"
+                        BackgroundColor="{StaticResource Accent}"
+                        TextColor="White"
+                        Clicked="OnPickMetadataClicked" />
+                <Label x:Name="SelectedMetadataLabel"
+                       Text="No metadata file selected"
+                       TextColor="{StaticResource TextMuted}"
+                       FontSize="13" />
+            </VerticalStackLayout>
+
+            <Label Text="ABI (leave as 'all' if unsure)"
+                   TextColor="{StaticResource TextMuted}" FontSize="13" />
+            <Picker x:Name="AbiPicker" TextColor="{StaticResource TextPrimary}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>all</x:String>
+                        <x:String>arm64-v8a</x:String>
+                        <x:String>armeabi-v7a</x:String>
+                        <x:String>x86</x:String>
+                        <x:String>x86_64</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button x:Name="RunButton"
+                    Text="Dump"
+                    BackgroundColor="#2EA043"
+                    TextColor="White"
+                    IsEnabled="False"
+                    Clicked="OnRunClicked" />
+
+            <Button x:Name="ShareButton"
+                    Text="Share output folder"
+                    IsVisible="False"
+                    Clicked="OnShareClicked" />
+
+            <Frame BackgroundColor="{StaticResource CardBg}"
+                   CornerRadius="10" Padding="10" HeightRequest="300">
+                <ScrollView>
+                    <Label x:Name="LogLabel"
+                           Text="Log output will appear here."
+                           TextColor="{StaticResource TextMuted}"
+                           FontFamily="Courier"
+                           FontSize="12" />
+                </ScrollView>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
